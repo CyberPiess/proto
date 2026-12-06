@@ -1,0 +1,46 @@
+// proto/chat/chat.proto
+
+// Версия ProtoBuf
+syntax = "proto3";
+
+package chat;
+
+option go_package = "cyberpes.chat.v1;chatv1";
+
+service Chat {
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc GetUserInfo (GetUserInfoRequest) returns (GetUserInfoResponse);
+}
+
+message  RegisterRequest {
+  string firstName = 1;
+  string lastName = 2;
+  string login = 3;
+  string password = 4;
+  string aboutUser = 5;
+}
+
+message RegisterResponse {
+  string authToken = 1;
+}
+
+message LoginRequest {
+  string login = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string authToken = 1;
+}
+
+message GetUserInfoRequest {
+  string login = 1;
+}
+
+message GetUserInfoResponse {
+  string firstName = 1;
+  string lastName = 2;
+  string login = 3;
+  string aboutUser = 4;
+}
